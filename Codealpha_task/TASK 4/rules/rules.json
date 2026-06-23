@@ -1,0 +1,209 @@
+{
+  "_comment": "NIDS Detection Rules — signature-based patterns",
+  "version": "1.0",
+  "rules": [
+    {
+      "rule_id": "SIG-001",
+      "name": "SQL Injection Attempt",
+      "enabled": true,
+      "severity": "HIGH",
+      "category": "Web Attack",
+      "description": "Detects common SQL injection payloads in HTTP traffic",
+      "conditions": {
+        "protocol": ["TCP"],
+        "dst_port": [80, 8080, 443, 8443],
+        "payload_contains": ["OR '1'='1"]
+      },
+      "reference": "OWASP A03:2021"
+    },
+    {
+      "rule_id": "SIG-002",
+      "name": "SQL Injection — UNION SELECT",
+      "enabled": true,
+      "severity": "HIGH",
+      "category": "Web Attack",
+      "description": "Detects UNION-based SQL injection attempts",
+      "conditions": {
+        "protocol": ["TCP"],
+        "dst_port": [80, 8080, 443, 8443],
+        "payload_contains": ["UNION SELECT"]
+      },
+      "reference": "OWASP A03:2021"
+    },
+    {
+      "rule_id": "SIG-003",
+      "name": "Cross-Site Scripting (XSS) Probe",
+      "enabled": true,
+      "severity": "MEDIUM",
+      "category": "Web Attack",
+      "description": "Detects potential XSS payloads in HTTP requests",
+      "conditions": {
+        "protocol": ["TCP"],
+        "dst_port": [80, 8080, 443, 8443],
+        "payload_contains": ["<script>"]
+      },
+      "reference": "OWASP A07:2021"
+    },
+    {
+      "rule_id": "SIG-004",
+      "name": "FTP Anonymous Login Attempt",
+      "enabled": true,
+      "severity": "MEDIUM",
+      "category": "Authentication",
+      "description": "Detects anonymous FTP login attempts",
+      "conditions": {
+        "protocol": ["TCP"],
+        "dst_port": [21],
+        "payload_contains": ["USER anonymous"]
+      },
+      "reference": "CWE-284"
+    },
+    {
+      "rule_id": "SIG-005",
+      "name": "Telnet Access Attempt",
+      "enabled": true,
+      "severity": "MEDIUM",
+      "category": "Insecure Protocol",
+      "description": "Detects cleartext Telnet connections (deprecated, insecure)",
+      "conditions": {
+        "protocol": ["TCP"],
+        "dst_port": [23]
+      },
+      "reference": "NIST SP 800-115"
+    },
+    {
+      "rule_id": "SIG-006",
+      "name": "DNS Amplification Attack",
+      "enabled": true,
+      "severity": "HIGH",
+      "category": "DoS",
+      "description": "Detects DNS ANY queries used in amplification DDoS",
+      "conditions": {
+        "protocol": ["UDP"],
+        "dst_port": [53],
+        "payload_contains": ["ANY"]
+      },
+      "reference": "CVE-2013-2265"
+    },
+    {
+      "rule_id": "SIG-007",
+      "name": "ICMP Flood / Ping Sweep",
+      "enabled": true,
+      "severity": "LOW",
+      "category": "Reconnaissance",
+      "description": "Detects ICMP traffic that may indicate ping sweeps",
+      "conditions": {
+        "protocol": ["ICMP"]
+      },
+      "reference": "MITRE ATT&CK T1018"
+    },
+    {
+      "rule_id": "SIG-008",
+      "name": "Suspicious User-Agent — curl/wget",
+      "enabled": true,
+      "severity": "LOW",
+      "category": "Reconnaissance",
+      "description": "Detects automated scanning tools in HTTP user-agents",
+      "conditions": {
+        "protocol": ["TCP"],
+        "dst_port": [80, 8080, 443],
+        "payload_contains": ["User-Agent: curl"]
+      }
+    },
+    {
+      "rule_id": "SIG-009",
+      "name": "Command Injection Attempt",
+      "enabled": true,
+      "severity": "CRITICAL",
+      "category": "Web Attack",
+      "description": "Detects shell command injection payloads",
+      "conditions": {
+        "protocol": ["TCP"],
+        "dst_port": [80, 8080, 443, 8443],
+        "payload_contains": ["; /bin/bash"]
+      },
+      "reference": "OWASP A03:2021"
+    },
+    {
+      "rule_id": "SIG-010",
+      "name": "Directory Traversal Attempt",
+      "enabled": true,
+      "severity": "HIGH",
+      "category": "Web Attack",
+      "description": "Detects path traversal sequences in HTTP requests",
+      "conditions": {
+        "protocol": ["TCP"],
+        "dst_port": [80, 8080, 443, 8443],
+        "payload_contains": ["../../../"]
+      },
+      "reference": "CWE-22"
+    },
+    {
+      "rule_id": "SIG-011",
+      "name": "SMTP Open Relay Probe",
+      "enabled": true,
+      "severity": "MEDIUM",
+      "category": "Email Abuse",
+      "description": "Detects potential open relay testing on SMTP",
+      "conditions": {
+        "protocol": ["TCP"],
+        "dst_port": [25, 587],
+        "payload_contains": ["RCPT TO"]
+      }
+    },
+    {
+      "rule_id": "SIG-012",
+      "name": "EternalBlue / SMB Exploit Probe",
+      "enabled": true,
+      "severity": "CRITICAL",
+      "category": "Exploit",
+      "description": "Detects SMB traffic that may indicate EternalBlue exploit attempts",
+      "conditions": {
+        "protocol": ["TCP"],
+        "dst_port": [445]
+      },
+      "reference": "CVE-2017-0144 (MS17-010)"
+    },
+    {
+      "rule_id": "SIG-013",
+      "name": "RDP Brute Force Indicator",
+      "enabled": true,
+      "severity": "HIGH",
+      "category": "Credential Attack",
+      "description": "Detects repeated RDP connection attempts",
+      "conditions": {
+        "protocol": ["TCP"],
+        "dst_port": [3389]
+      },
+      "reference": "MITRE ATT&CK T1110"
+    },
+    {
+      "rule_id": "SIG-014",
+      "name": "Log4Shell Exploit Attempt",
+      "enabled": true,
+      "severity": "CRITICAL",
+      "category": "Exploit",
+      "description": "Detects Log4j JNDI injection strings (Log4Shell)",
+      "conditions": {
+        "protocol": ["TCP"],
+        "dst_port": [80, 8080, 443, 8443],
+        "payload_contains": ["${jndi:"]
+      },
+      "reference": "CVE-2021-44228"
+    },
+    {
+      "rule_id": "SIG-015",
+      "name": "Cleartext Password in HTTP",
+      "enabled": true,
+      "severity": "MEDIUM",
+      "category": "Data Exposure",
+      "description": "Detects plaintext password fields in unencrypted HTTP",
+      "conditions": {
+        "protocol": ["TCP"],
+        "dst_port": [80, 8080],
+        "payload_contains": ["password="]
+      },
+      "reference": "CWE-319"
+    }
+  ]
+}
